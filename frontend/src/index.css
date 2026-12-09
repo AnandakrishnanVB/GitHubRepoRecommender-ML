@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap");
 :root {
     --black: #000000;
     --bold-yellow: #FFD23F;
@@ -7,4 +9,12 @@
     --soft-green: #88D498;
     --orange: #FFA552;
     --lavender: #B8A9FA;
+    --pixel-font:"Press Start 2P", monospace;
+    --body-font:"DM Mono", monospace;
+}
+body{
+    background-color: var(--off-white);
+    color: var(--black);
+    font-family: monospace;
+    margin: 0;
 }

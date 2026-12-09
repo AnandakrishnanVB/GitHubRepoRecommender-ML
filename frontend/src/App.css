@@ -1,0 +1,20 @@
+.home{
+    background-color: var(--bold-yellow);
+    min-height: 100vh;
+}
+.home h1{
+    margin: 0;
+    padding: 50px 40px 0 120px;
+    font-family: var(--pixel-font);
+    font-size:58px;
+    color: var(--black);
+    text-shadow: 5px 5px 0 var(--coral-pink);
+    line-height: 1.5;
+}
+.tagline{
+    font-family: var(--body-font);
+    padding: 20px 120px;
+    font-size: 20px;
+    line-height: 1.4;
+    max-width: 400px;
+}
