@@ -15,6 +15,10 @@ function App(){
                 <input type="text" placeholder="Describe what you want to build…" />
                 <button>SEARCH</button>
             </div>
+            <div className="quick-picks">
+                <button className="quick-btn quick-blue">Password Manager</button>
+                <button className="quick-btn quick-purple">Sudoku</button>
+            </div>
         </div>
     );
 }
