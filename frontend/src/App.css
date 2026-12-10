@@ -21,7 +21,7 @@
 .search-box{
     display: flex;
     max-width: 640px;
-    margin: 32px 120px 0;
+    margin: 64px 120px 0;
     background-color: var(--off-white);
     border: 4px solid var(--black);
     box-shadow: 5px 5px 0 var(--black);
@@ -38,7 +38,7 @@
     outline: none;
     background: transparent;
     font-family: var(--body-font);
-    font-size: 14px;
+    font-size: 16px;
     color: var(--black);
 }
 .search-box button{
@@ -51,4 +51,41 @@
     font-size: 16px;
     color: var(--black);
     cursor: pointer;
+}
+.quick-picks{
+    display: flex;
+    margin: 55px 120px;
+    gap: 16px;
+}
+.quick-btn{
+    padding: 12px 20px;
+    font-family: var(--pixel-font);
+    border: 4px solid var(--black);
+    box-shadow: 5px 5px var(--black);
+    cursor:pointer;
+    font-size: 14px;
+}
+.quick-blue{
+    background-color: var(--sky-blue);
+}
+.quick-purple{
+    background-color: var(--lavender);
+}
+
+
+.quick-btn,
+.search-box button {
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.quick-btn:hover,
+.search-box button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--black);
+}
+
+.quick-btn:active,
+.search-box button:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--black);
 }
