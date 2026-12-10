@@ -1,43 +1,14 @@
-import "./App.css"
+import Home from "./Home";
+import Results from "./results";
+import { useState } from "react";
 
 function App(){
+    const [screen,setScreen] = useState("home");
+    if(screen === "results"){
+        return <Results/>
+    }
     return(
-        <div className="home">
-            <h1>
-            REPO  
-                <br /> 
-            MATCH
-            </h1>
-            <p className="tagline">
-                Got a project in mind? Let's see what we've got.
-            </p>
-            <div className="search-box">
-                <input type="text" placeholder="Describe what you want to build…" />
-                <button>SEARCH</button>
-            </div>
-            <div className="quick-picks">
-                <button className="quick-btn quick-blue">Password Manager</button>
-                <button className="quick-btn quick-purple">Sudoku</button>
-            </div>
-            <div className="match-card">
-            <div className="match-titlebar">
-                <span>top_match.exe</span>
-                <div className="match-controls">
-                <span></span>
-                <span></span>
-                </div>
-            </div>
-            <div className="match-body">
-                <h2>roach-php/core</h2>
-                <p className="match-meta">PHP · ★ [stars]</p>
-                <div className="match-bar">
-                    <div className="match-fill">
-                    </div>
-                </div>
-                <p className="match-label">MATCH 67%</p>
-            </div>
-            </div>
-        </div>
+        <Home onSearch={() => setScreen("results")}/>
     );
 }
 export default App
