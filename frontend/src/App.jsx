@@ -19,6 +19,24 @@ function App(){
                 <button className="quick-btn quick-blue">Password Manager</button>
                 <button className="quick-btn quick-purple">Sudoku</button>
             </div>
+            <div className="match-card">
+            <div className="match-titlebar">
+                <span>top_match.exe</span>
+                <div className="match-controls">
+                <span></span>
+                <span></span>
+                </div>
+            </div>
+            <div className="match-body">
+                <h2>roach-php/core</h2>
+                <p className="match-meta">PHP · ★ [stars]</p>
+                <div className="match-bar">
+                    <div className="match-fill">
+                    </div>
+                </div>
+                <p className="match-label">MATCH 67%</p>
+            </div>
+            </div>
         </div>
     );
 }
