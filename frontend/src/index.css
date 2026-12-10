@@ -17,4 +17,6 @@ body{
     color: var(--black);
     font-family: monospace;
     margin: 0;
+    
+    scrollbar-width: none;
 }

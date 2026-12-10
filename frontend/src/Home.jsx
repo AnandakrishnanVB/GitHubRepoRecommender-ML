@@ -18,7 +18,7 @@ function Home({onSearch}) {
                 type="text" 
                 placeholder="Describe what you want to build…"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {setQuery(e.target.value); console.log("typed:", e.target.value);}}
                 />
                 <button onClick={onSearch}>SEARCH</button>
             </div>
