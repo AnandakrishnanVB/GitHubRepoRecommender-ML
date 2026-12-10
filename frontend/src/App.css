@@ -3,6 +3,7 @@
     min-height: 100vh;
 }
 .home h1{
+    position: relative;
     margin: 0;
     padding: 50px 40px 0 120px;
     font-family: var(--pixel-font);
@@ -88,4 +89,75 @@
 .search-box button:active {
     transform: translate(4px, 4px);
     box-shadow: 0 0 0 var(--black);
+}
+
+
+.match-card {
+    position: absolute;
+    top: 200px;
+    right: 120px;
+    width: 400px;
+    background-color: var(--off-white);
+    border: 4px solid var(--black);
+    box-shadow: 6px 6px 0 var(--black);
+    transform: rotate(3deg) scale(1.20);
+}
+
+.match-titlebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background-color: var(--sky-blue);
+    border-bottom: 4px solid var(--black);
+    font-family: var(--pixel-font);
+    font-size: 10px;
+}
+
+.match-controls span {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-left: 4px;
+    border: 2px solid var(--black);
+    background-color: var(--off-white);
+}
+
+.match-controls span:last-child {
+    background-color: var(--coral-pink);
+}
+
+.match-body {
+    padding: 16px;
+}
+
+.match-body h2 {
+    margin: 0 0 8px;
+    font-family: var(--pixel-font);
+    font-size: 14px;
+}
+
+.match-meta {
+    margin: 0 0 16px;
+    font-family: var(--body-font);
+    font-size: 12px;
+}
+
+.match-bar {
+    height: 16px;
+    border: 3px solid var(--black);
+    background-color: var(--off-white);
+}
+
+.match-fill {
+    width: 67%;
+    height: 100%;
+    background-color: var(--soft-green);
+}
+
+.match-label {
+    margin: 8px 0 0;
+    font-family: var(--body-font);
+    font-size: 12px;
+    font-weight: 500;
 }
