@@ -2,13 +2,25 @@ import Home from "./Home";
 import Results from "./results";
 import { useState } from "react";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
 function App(){
+    const [query,setQuery] = useState("")
     const [screen,setScreen] = useState("home");
+    const [results,setResults] = useState([])
+
+    async function handleSearch() {
+        const res = await fetch(`${API_URL}/search?q=${encodeURIComponent(query)}`);
+        const data = await res.json()
+        setResults(data)
+        setScreen("results")
+        console.log("search results:", data);
+    }
     if(screen === "results"){
         return <Results/>
     }
-    return(
-        <Home onSearch={() => setScreen("results")}/>
-    );
+    return <Home onSearch={handleSearch} query={query} setQuery={setQuery} />;
+    
+        
 }
 export default App

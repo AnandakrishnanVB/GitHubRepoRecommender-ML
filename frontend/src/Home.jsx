@@ -1,8 +1,7 @@
 import "./Home.css";
-import { useState } from "react";
 
-function Home({onSearch}) { 
-    const [query,setQuery] = useState("")
+function Home({onSearch,query,setQuery}) { 
+    console.log(query);
     return (
         <div className="home">
             <h1>
