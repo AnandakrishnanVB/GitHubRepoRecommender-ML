@@ -1,0 +1,35 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+import pandas as pd
+import joblib
+from scipy import sparse
+from sklearn.metrics.pairwise import linear_kernel
+
+app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+
+vectorizer = joblib.load("../models/tfidf.joblib") #Contains the rules of turing words in to numbers.
+matrix = sparse.load_npz("../models/tfidf_matrix.npz") #Contains the matrix and it holds one row per repo and one col per word.
+names = pd.read_csv("../models/repo_names.csv")["full_name"]
+
+@app.get("/")
+def root():
+    return {"status" : "ok","repos":len(names)}
+
+@app.get("/search")
+def search(q: str,k: int=10):
+    q_vec = vectorizer.transform([q])
+    scores = linear_kernel(q_vec,matrix).flatten()
+    top = scores.argsort()[::-1][:k]
+    return [ #list comprehension
+        {"name": names.iloc[i], "score": round(float(scores[i]), 3)}
+        for i in top
+    ]
