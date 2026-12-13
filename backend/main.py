@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import pandas as pd
 import joblib
 from scipy import sparse
+from pathlib import Path
 from sklearn.metrics.pairwise import linear_kernel
 
 app = FastAPI()
@@ -15,9 +16,10 @@ app.add_middleware(
 )
 
 
-vectorizer = joblib.load("../models/tfidf.joblib") #Contains the rules of turing words in to numbers.
-matrix = sparse.load_npz("../models/tfidf_matrix.npz") #Contains the matrix and it holds one row per repo and one col per word.
-names = pd.read_csv("../models/repo_names.csv")
+MODELS = Path(__file__).resolve().parent.parent / "models"
+vectorizer = joblib.load(MODELS / "tfidf.joblib")
+matrix = sparse.load_npz(MODELS / "tfidf_matrix.npz")
+names = pd.read_csv(MODELS / "repo_names.csv")
 
 @app.get("/")
 def root():
