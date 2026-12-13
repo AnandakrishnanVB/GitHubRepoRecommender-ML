@@ -64,7 +64,7 @@
     border: 4px solid var(--black);
     box-shadow: 5px 5px var(--black);
     cursor:pointer;
-    font-size: 14px;
+    font-size: 13px;
 }
 .quick-blue{
     background-color: var(--sky-blue);
@@ -73,18 +73,20 @@
     background-color: var(--lavender);
 }
 
-
+.popup-ok,
 .quick-btn,
 .search-box button {
     transition: transform 0.1s, box-shadow 0.1s;
 }
 
+.popup-ok:hover,
 .quick-btn:hover,
 .search-box button:hover {
     transform: translate(-2px, -2px);
     box-shadow: 6px 6px 0 var(--black);
 }
 
+.popup-ok:active,
 .quick-btn:active,
 .search-box button:active {
     transform: translate(4px, 4px);
@@ -100,7 +102,7 @@
     background-color: var(--off-white);
     border: 4px solid var(--black);
     box-shadow: 6px 6px 0 var(--black);
-    transform: rotate(4deg) scale(1.20);
+    transform: rotate(3deg) scale(1.20);
 }
 
 .match-titlebar {
@@ -133,8 +135,8 @@
 
 .match-body h2 {
     margin: 0 0 8px;
-    font-family: var(--pixel-font);
-    font-size: 14px;
+    font-family: var(--body-font);
+    font-size: 17px;
 }
 
 .match-meta {
@@ -160,4 +162,49 @@
     font-family: var(--body-font);
     font-size: 12px;
     font-weight: 500;
+}
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.popup {
+    width: 320px;
+    background-color: var(--off-white);
+    border: 4px solid var(--black);
+    box-shadow: 6px 6px 0 var(--black);
+    margin-bottom: 200px;
+}
+
+.popup-titlebar {
+    padding: 8px 12px;
+    background-color: var(--coral-pink);
+    border-bottom: 4px solid var(--black);
+    font-family: var(--pixel-font);
+    font-size: 10px;
+}
+
+.popup-body {
+    padding: 16px;
+    font-family: var(--body-font);
+    font-size: 16px;
+}
+.popup-body p{
+    padding-left: 10px;
+}
+
+.popup-ok {
+    margin-top: 12px;
+    padding: 8px 20px;
+    border: 4px solid var(--black);
+    box-shadow: 4px 4px 0 var(--black);
+    background-color: var(--sky-blue);
+    font-family: var(--pixel-font);
+    font-size: 10px;
+    cursor: pointer;
 }

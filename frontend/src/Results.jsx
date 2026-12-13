@@ -1,5 +1,5 @@
 import "./Results.css"
-function Results({results,query}) {
+function Results({results,query,onSearch,setQuery,searchedQuery,onHome}) {
     
     // const repos = [
     //     { id: 1, name: "roach-php/core", lang: "PHP", color: "yellow", match: 67 },
@@ -12,15 +12,21 @@ function Results({results,query}) {
     return (
         <div className="results">
             <header className="results-header">
+                <button className="results-logo-btn" onClick={onHome}>
                 <h1 className="results-logo">REPO MATCH</h1>
+                </button>
                 <div className="results-search">
-                <input type="text" placeholder="Describe what you want to build..." />
-                <button>SEARCH</button>
+                <input type="text"
+                placeholder="Describe what you want to build..." 
+                value={query}
+                onChange={(e) =>{setQuery(e.target.value); console.log("typed:", e.target.value);}}
+                />
+                <button onClick={() => onSearch()}>SEARCH</button>
                 </div>
             </header>
 
             <h2 className="results-title">{results.length} REPOS FOUND!</h2>
-            <p className="results-sub">for "{query}" · bigger bar = better match</p>
+            <p className="results-sub">for "{searchedQuery}"· bigger bar = better match</p>
 
             {results.map((repo,index) => (
             <div className="result-row" key={index + 1}>

@@ -1,6 +1,6 @@
 import "./Home.css";
 
-function Home({onSearch,query,setQuery}) { 
+function Home({onSearch,query,setQuery,message,onClose}) { 
     console.log(query);
     return (
         <div className="home">
@@ -21,6 +21,23 @@ function Home({onSearch,query,setQuery}) {
                 />
                 <button onClick={() => onSearch()}>SEARCH</button>
             </div>
+            
+
+            {message && (
+            <div className="popup-overlay">
+                <div className="popup">
+                <div className="popup-titlebar">
+                    <span>alert.exe</span>
+                </div>
+                <div className="popup-body">
+                    <p>{message}</p>
+                    <button className="popup-ok" onClick={onClose}>OK</button>
+                </div>
+                </div>
+            </div>
+            )}
+
+
             <div className="quick-picks">
             <button
             className="quick-btn quick-blue"
@@ -48,8 +65,8 @@ function Home({onSearch,query,setQuery}) {
                 </div>
             </div>
             <div className="match-body">
-                <h2>roach-php/core</h2>
-                <p className="match-meta">PHP · ★ [stars]</p>
+                <h2>torvalds/linux</h2>
+                <p className="match-meta">C · ★ [stars]</p>
                 <div className="match-bar">
                     <div className="match-fill">
                     </div>
