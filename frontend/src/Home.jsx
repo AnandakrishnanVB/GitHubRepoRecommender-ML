@@ -74,6 +74,14 @@ function Home({onSearch,query,setQuery,message,onClose}) {
                 <p className="match-label">MATCH 67%</p>
             </div>
             </div>
+            <a
+                className="profile-btn"
+                href="https://github.com/AnandakrishnanVB"
+                target="_blank"
+                rel="noopener noreferrer"
+                >
+                <img src="../public/github.svg" alt="GitHub" width="20" height="20" />
+            </a>
         </div>
     );
 }

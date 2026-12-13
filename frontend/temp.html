@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>REPO MATCH - Design Model</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DM+Mono:wght@400;500&display=swap"
+            rel="stylesheet" />
+        <style>
+    :root {
+      --black: #000;
+      --bold-yellow: #FFD23F;
+      --coral-pink: #FF6B6B;
+      --off-white: #FFFDF5;
+      --sky-blue: #74B9FF;
+      --soft-green: #88D498;
+      --orange: #FFA552;
+      --lavender: #B8A9FA;
+      --pixel-font: "Press Start 2P", monospace;
+      --body-font: "DM Mono", monospace;
+    }
+    body { margin: 0; background: var(--off-white); color: var(--black); font-family: var(--body-font); }
+    section { padding: 40px; }
+    h1, h2, h3 { margin: 0; font-family: var(--pixel-font); font-weight: normal; }
+
+    /* Home screen */
+    .home { background: var(--bold-yellow); min-height: 560px; position: relative; }
+    .home h1 { font-size: 48px; line-height: 1.1; padding-bottom: 8px; color: var(--black); text-shadow: 4px 4px 0 var(--coral-pink); }
+    .tagline { margin-top: 24px; font-size: 12px; line-height: 1.6; max-width: 480px; }
+    .search-box { display: flex; max-width: 560px; margin-top: 32px; background: var(--off-white); border: 4px solid var(--black); box-shadow: 6px 6px 0 var(--black); }
+    .search-box input { flex: 1; padding: 16px; border: none; outline: none; background: transparent; font: 14px var(--body-font); }
+    .search-box button { padding: 16px 24px; border: none; border-left: 4px solid var(--black); background: var(--coral-pink); font: 12px var(--pixel-font); cursor: pointer; }
+    .quick { display: flex; gap: 16px; margin-top: 32px; }
+    .btn { padding: 12px 20px; border: 4px solid var(--black); box-shadow: 4px 4px 0 var(--black); font: 14px var(--body-font); color: var(--black); }
+    .match-card { position: absolute; top: 120px; right: 80px; width: 320px; background: var(--off-white); border: 4px solid var(--black); box-shadow: 6px 6px 0 var(--black); transform: rotate(3deg); }
+    .titlebar { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--sky-blue); border-bottom: 4px solid var(--black); font: 10px var(--pixel-font); }
+    .body { padding: 16px; }
+    .body h2 { font-size: 14px; margin-bottom: 8px; }
+    .meta { margin: 0 0 16px; font-size: 12px; }
+    .bar { height: 16px; border: 3px solid var(--black); background: var(--off-white); }
+    .fill { width: 67%; height: 100%; background: var(--soft-green); }
+    .label { margin-top: 8px; font-size: 12px; font-weight: 500; }
+
+    /* Results screen */
+    .results { background: var(--bold-yellow); }
+    .results-title { font-size: 28px; margin: 24px 0 12px; }
+    .results-sub { font-size: 12px; margin-bottom: 24px; }
+    .row { display: flex; align-items: center; gap: 24px; margin-bottom: 20px; padding: 16px 20px; background: var(--off-white); border: 4px solid var(--black); box-shadow: 6px 6px 0 var(--black); }
+    .num { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 4px solid var(--black); font: 12px var(--pixel-font); }
+    .info { flex: 1; }
+    .info h3 { font-size: 13px; }
+    .info p { margin: 6px 0 0; font-size: 12px; }
+    .match { width: 280px; }
+    .match p { margin: 0 0 6px; font-size: 12px; font-weight: 500; }
+    .open { padding: 12px 16px; border: 4px solid var(--black); box-shadow: 4px 4px 0 var(--black); background: var(--coral-pink); font: 10px var(--pixel-font); }
+  </style>
+    </head>
+    <body>
+
+        <section class="home">
+            <h1>REPO<br />MATCH</h1>
+            <p class="tagline">Got a project in mind? Let's see what we've
+                got.</p>
+            <div class="search-box">
+                <input placeholder="Describe what you want to build..." />
+                <button>SEARCH</button>
+            </div>
+            <div class="quick">
+                <span class="btn" style="background: var(--sky-blue)">Password
+                    Manager</span>
+                <span class="btn" style="background: var(--lavender)">machine
+                    learning</span>
+            </div>
+            <div class="match-card">
+                <div class="titlebar"><span>top_match.exe</span><span>■
+                        ■</span></div>
+                <div class="body">
+                    <h2>torvalds/linux</h2>
+                    <p class="meta">C · ★ [stars]</p>
+                    <div class="bar"><div class="fill"></div></div>
+                    <p class="label">MATCH 67%</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="results">
+            <h2 class="results-title">5 REPOS FOUND!</h2>
+            <p class="results-sub">for "web scraping tool" · bigger bar = better
+                match</p>
+            <div class="row">
+                <div class="num" style="background: var(--bold-yellow)">1</div>
+                <div class="info"><h3>roach-php/core</h3><p>PHP · ★
+                        [stars]</p></div>
+                <div class="match"><p>MATCH 67%</p><div class="bar"><div
+                            class="fill" style="width: 67%"></div></div></div>
+                <button class="open">OPEN</button>
+            </div>
+
+            <div class="row">
+                <div class="num" style="background: var(--sky-blue)">2</div>
+                <div class="info"><h3>Jomo/Calculator</h3><p>PHP · ★
+                        [stars]</p></div>
+                <div class="match"><p>MATCH 72%</p><div class="bar"><div
+                            class="fill" style="width: 72%"></div></div></div>
+                <button class="open">OPEN</button>
+            </div>
+        </section>
+
+    </body>
+</html>
