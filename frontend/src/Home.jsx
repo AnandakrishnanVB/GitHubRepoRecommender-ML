@@ -19,11 +19,11 @@ function Home({onSearch,query,setQuery}) {
                 value={query}
                 onChange={(e) => {setQuery(e.target.value); console.log("typed:", e.target.value);}}
                 />
-                <button onClick={onSearch}>SEARCH</button>
+                <button onClick={() => onSearch()}>SEARCH</button>
             </div>
             <div className="quick-picks">
-                <button className="quick-btn quick-blue">Password Manager</button>
-                <button className="quick-btn quick-purple">Sudoku</button>
+                <button className="quick-btn quick-blue" onClick={() => onSearch("Password manager")} >Password Manager</button>
+                <button className="quick-btn quick-purple" onClick={() => onSearch("machine learning library")} >machine learning</button>
             </div>
             <div className="match-card">
             <div className="match-titlebar">

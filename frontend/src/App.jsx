@@ -9,15 +9,15 @@ function App(){
     const [screen,setScreen] = useState("home");
     const [results,setResults] = useState([])
 
-    async function handleSearch() {
-        const res = await fetch(`${API_URL}/search?q=${encodeURIComponent(query)}`);
+    async function handleSearch(text = query) {
+        const res = await fetch(`${API_URL}/search?q=${encodeURIComponent(text)}`);
         const data = await res.json()
         setResults(data)
         setScreen("results")
         console.log("search results:", data);
     }
     if(screen === "results"){
-        return <Results/>
+        return <Results />
     }
     return <Home onSearch={handleSearch} query={query} setQuery={setQuery} />;
     
