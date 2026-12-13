@@ -18,7 +18,7 @@ app.add_middleware(
 
 vectorizer = joblib.load("../models/tfidf.joblib") #Contains the rules of turing words in to numbers.
 matrix = sparse.load_npz("../models/tfidf_matrix.npz") #Contains the matrix and it holds one row per repo and one col per word.
-names = pd.read_csv("../models/repo_names.csv")["full_name"]
+names = pd.read_csv("../models/repo_names.csv")
 
 @app.get("/")
 def root():
@@ -30,6 +30,11 @@ def search(q: str,k: int=10):
     scores = linear_kernel(q_vec,matrix).flatten()
     top = scores.argsort()[::-1][:k]
     return [ #list comprehension
-        {"name": names.iloc[i], "score": round(float(scores[i]), 3)}
+        {
+        "name": names.iloc[i]["full_name"],
+        "language": names.iloc[i]["language"],
+        "stars": int(names.iloc[i]["stargazers_count"]),
+        "score": round(float(scores[i]), 3),
+        }
         for i in top
     ]
