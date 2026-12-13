@@ -1,13 +1,13 @@
 import "./Results.css"
-function Results() {
+function Results({results,query}) {
     
-    const repos = [
-        { id: 1, name: "roach-php/core", lang: "PHP", color: "yellow", match: 67 },
-        { id: 2, name: "Jomo/Calculator", lang: "PHP", color: "blue", match: 72 },
-        { id: 3, name: "React/native", lang: "PHP", color: "purple", match: 80 },
-        { id: 4, name: "john/reverse-engine", lang: "PHP", color: "orange", match: 40 },
-        { id: 5, name: "tiger/API", lang: "PHP", color: "white", match: 20 },
-    ];
+    // const repos = [
+    //     { id: 1, name: "roach-php/core", lang: "PHP", color: "yellow", match: 67 },
+    //     { id: 2, name: "Jomo/Calculator", lang: "PHP", color: "blue", match: 72 },
+    //     { id: 3, name: "React/native", lang: "PHP", color: "purple", match: 80 },
+    //     { id: 4, name: "john/reverse-engine", lang: "PHP", color: "orange", match: 40 },
+    //     { id: 5, name: "tiger/API", lang: "PHP", color: "white", match: 20 },
+    // ];
 
     return (
         <div className="results">
@@ -19,26 +19,37 @@ function Results() {
                 </div>
             </header>
 
-            <h2 className="results-title">5 REPOS FOUND!</h2>
-            <p className="results-sub">for "web scraping tool" · bigger bar = better match</p>
+            <h2 className="results-title">{results.length} REPOS FOUND!</h2>
+            <p className="results-sub">for "{query}" · bigger bar = better match</p>
 
-            {repos.map((repo) => (
-            <div className="result-row" key={repo.id}>
-            <div className={`result-num num-${repo.color}`}>{repo.id}</div>
+            {results.map((repo,index) => (
+            <div className="result-row" key={index + 1}>
+            <div className={`result-num ${["num-yellow", "num-blue", "num-purple", "num-orange", "num-white"][index % 5]}`}>{index + 1}
+                                                                            </div>
 
             <div className="result-info">
                 <h3>{repo.name}</h3>
-                <p>{repo.lang} · ★ [stars]</p>
+                <p>{repo.language} · ★ {repo.stars}</p>
             </div>
 
             <div className="result-match">
-                <p>MATCH {repo.match}%</p>
-                <div className="result-bar">
-                <div className="result-fill" style={{ width: `${repo.match}%` }}></div>
-                </div>
+            <p>MATCH {Math.round(repo.score * 100)}%</p>
+            <div className="result-bar">
+                <div
+                className="result-fill"
+                style={{ width: `${Math.round(repo.score * 100)}%` }}
+                ></div>
+            </div>
             </div>
 
-            <button className="open-btn">OPEN</button>
+            <a
+                className="open-btn"
+                href={`https://github.com/${repo.name}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                >
+                OPEN
+            </a>
             </div>
             ))}
         </div>

@@ -17,7 +17,7 @@ function App(){
         console.log("search results:", data);
     }
     if(screen === "results"){
-        return <Results />
+        return <Results results={results} query={query}/>
     }
     return <Home onSearch={handleSearch} query={query} setQuery={setQuery} />;
     

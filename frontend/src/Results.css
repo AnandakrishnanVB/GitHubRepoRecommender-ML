@@ -103,8 +103,8 @@
 
 .result-info h3 {
     margin: 0;
-    font-family: var(--pixel-font);
-    font-size: 13px;
+    font-family: var(--body-font);
+    font-size: 18px;
 }
 
 .result-info p {

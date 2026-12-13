@@ -22,8 +22,22 @@ function Home({onSearch,query,setQuery}) {
                 <button onClick={() => onSearch()}>SEARCH</button>
             </div>
             <div className="quick-picks">
-                <button className="quick-btn quick-blue" onClick={() => onSearch("Password manager")} >Password Manager</button>
-                <button className="quick-btn quick-purple" onClick={() => onSearch("machine learning library")} >machine learning</button>
+            <button
+            className="quick-btn quick-blue"
+            onClick={() => {
+                setQuery("Password manager");
+                onSearch("Password manager");
+                }}
+            >
+            Password Manager
+            </button>
+            <button 
+            className="quick-btn quick-purple" 
+            onClick={() => {
+            onSearch("machine learning library");
+            setQuery("machine learning library")
+                }}
+            >machine learning</button>
             </div>
             <div className="match-card">
             <div className="match-titlebar">
