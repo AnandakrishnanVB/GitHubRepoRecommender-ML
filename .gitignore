@@ -5,13 +5,8 @@ __pycache__/
 *.py[cod]
 *.so
 .ipynb_checkpoints/
-data/raw/*
-data/processed/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-models/*.pkl
-models/*.joblib
-.mp3
+data/
+*.mp3
 .env
 .env.*
 !.env.example
@@ -19,6 +14,7 @@ models/*.joblib
 .idea/
 .DS_Store
 Thumbs.db
-data/
-.pem
-.sh
+*.pem
+*.sh
+models/*.pkl
+models/*.joblib
