@@ -88,6 +88,16 @@ Results are a small test, not a formal benchmark. Known limits: matching is by e
 - Word matching doesn't understand meaning, so synonyms don't match.
 - The live demo depends on the host machine being online.
 
+## Design
+
+The interface uses a neubrutalist style with a retro pixel touch. Bold colors sit on an off-white base, with thick black outlines and hard offset shadows, so each part of the page reads as a separate object. Headings use the Press Start 2P pixel font, and body text uses DM Mono for readability.
+
+The palette is limited on purpose: one neutral base, one dark outline color, and a few accents for buttons, number badges, and match bars. Text contrast meets WCAG AA (4.5:1) on the off-white background.
+
+Interactive elements respond to the mouse. Buttons lift on hover and press down on click, which keeps the chunky style feeling physical.
+
+The visual style draws on [neubrutalism.com](https://neubrutalism.com/), a collection of neubrutalist design examples.
+
 ## Tech stack
 
 Python, FastAPI, scikit-learn, pandas, SciPy · React, Vite · Cloudflare Tunnel · GitHub Pages
