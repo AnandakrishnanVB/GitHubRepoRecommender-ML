@@ -1,7 +1,7 @@
 import "./Home.css";
 
 function Home({onSearch,query,setQuery,message,onClose}) { 
-    console.log(query);
+    // console.log(query);
     return (
         <div className="home">
             <h1>
@@ -17,7 +17,7 @@ function Home({onSearch,query,setQuery,message,onClose}) {
                 type="text" 
                 placeholder="Describe what you want to build…"
                 value={query}
-                onChange={(e) => {setQuery(e.target.value); console.log("typed:", e.target.value);}}
+                onChange={(e) => {setQuery(e.target.value);}}
                 />
                 <button onClick={() => onSearch()}>SEARCH</button>
             </div>
@@ -80,7 +80,7 @@ function Home({onSearch,query,setQuery,message,onClose}) {
                 target="_blank"
                 rel="noopener noreferrer"
                 >
-                <img src="../public/github.svg" alt="GitHub" width="20" height="20" />
+                <img src={`${import.meta.env.BASE_URL}github.svg`} alt="GitHub" />
             </a>
         </div>
     );

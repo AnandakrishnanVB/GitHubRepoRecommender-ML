@@ -146,6 +146,7 @@
     color: var(--black);
     cursor: pointer;
     transition: transform 0.1s , box-shadow 0.1s;
+    text-decoration: none;
 }
 
 .open-btn:hover{
